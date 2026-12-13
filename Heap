@@ -74,3 +74,53 @@ public:
     return pq.top();
  }
 };
+//Reorganise String
+class Solution {
+public:
+    string reorganizeString(string s) {
+        int n = s.size();
+        string res = "";
+        unordered_map<char,int> mp;
+        for(int i = 0;i<n;i++)
+        {
+            mp[s[i]]++;
+        }
+        priority_queue<pair<int,char>> pq; //maxheap
+        for(auto& it : mp)
+        {
+            pq.push({it.second,it.first});
+        }
+        int seat = 0;
+        while(!pq.empty())
+        {
+        pair<int,char> p = pq.top();
+        pq.pop();
+        if(seat == 0 || p.second != res.back() )
+        {
+            res.push_back(p.second);
+            seat++;
+            p.first--;
+            if(p.first > 0)
+              pq.push(p);
+            
+        }
+        else
+        {
+            if(pq.empty())
+              return "";
+            else
+            {
+               pair<int,char> p1 = pq.top();
+                res.push_back(p1.second);
+                pq.pop();
+                seat++;
+                p1.first--;
+                if(p1.first >0)
+                  pq.push(p1);
+               pq.push(p); 
+            }
+        }
+        }
+       return res;
+    }
+};
